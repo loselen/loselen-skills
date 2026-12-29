@@ -37,9 +37,10 @@ Pick the mode once, at the start:
 1. **Agent mode: find the notes folder** (see "Agent mode: notes folder"), including
    the one-time location message.
 2. **Look for saved progress.**
-   - Agent mode: a topic is a folder `X/` in the notes folder holding `X/X.md`
-     tagged `teach-me`, or a dropped save state note (see "Dropped save state
-     notes"). Look for one whose name matches the topic's cleaned file name (see
+   - Agent mode: a topic is a folder `X/` inside a category folder, or directly in
+     the notes folder (older flat layout), holding `X/X.md` tagged `teach-me`; or a
+     dropped save state note (see "Dropped save state notes").
+     Search every category. Look for one whose name matches the topic's cleaned file name (see
      [references/NOTE-FORMATS.md](references/NOTE-FORMATS.md)), ignoring case. If no
      topic was named or the match is unclear, list the existing topics and ask which
      one.
@@ -64,8 +65,8 @@ Pick the mode once, at the start:
    user's starting level per subskill. Do not teach anything until the diagnostic is
    done.
 7. Show the initial skill map (format below) and propose where to start. Let the user
-   override. In agent mode, create the topic folder and its notes now, including
-   `Research.md` if you researched in step 3.
+   override. In agent mode, pick the category (see "Categories"), then create the
+   topic folder and its notes now, including `Research.md` if you researched in step 3.
 
 ## Skill map
 
@@ -152,7 +153,7 @@ old folder holds topics, tell the user to move them to the new folder themselves
 
 **Layout.**
 
-    <notes folder>/<Topic>/
+    <notes folder>/<Category>/<Topic>/
       <Topic>.md                  topic note: skill map, links to subskills, next step
       Subskills/<Subskill>.md     one per subskill: level, checks, misconceptions
       Sessions/YYYY-MM-DD.md      one per session: what was covered, level changes
@@ -163,6 +164,26 @@ including how to turn a topic or subskill name into a file name:
 [references/NOTE-FORMATS.md](references/NOTE-FORMATS.md). Read it before creating or
 updating any note.
 
+**Categories.** Every topic folder sits inside one category folder, never directly in
+the notes folder. Before creating a topic, list the folders already in the notes
+folder and choose the category yourself, without asking:
+
+- Reuse an existing folder when the topic fits its subject, including one the user
+  made (`data-science/` for pandas). Never use another topic's folder as a category.
+- Otherwise create one named for the broad field, broad enough to hold future related
+  topics: `Programming`, not `Rust Ownership`.
+- Name new category and topic folders in Title Case.
+- Use one category level only, and keep topic names unique across categories, because
+  links start at the topic folder.
+
+Tell the user in one line where the topic was saved. If they want another category,
+move the topic folder there.
+
+**Older flat topics.** When the user resumes a topic that sits directly in the notes
+folder, move its whole folder into a category chosen the same way and tell them. Links
+need no change. If the destination already exists, leave the topic where it is and ask.
+Leave flat topics they are not resuming in place.
+
 **When to write.** The user can leave at any moment, so write as you go:
 
 - A check passed, or a level change → the subskill note, and on a level change the
@@ -172,10 +193,10 @@ updating any note.
   with its first line), and the topic note's "Next" line.
 
 **Dropped save state notes.** A `.md` file directly in the notes folder (not in a
-topic folder), tagged `teach-me` in its properties and with a `## Misconceptions`
+subfolder), tagged `teach-me` in its properties and with a `## Misconceptions`
 section, is a save state note the user brought from chat mode. Its topic folder is
 named from the cleaned `topic` property, not the file name. If that folder does not
-exist yet, build it from the note and move the note to `<Topic>/<Topic>.md`,
+exist in any category or in the flat layout, choose a category, build it there from the note and move the note to `<Topic>/<Topic>.md`,
 rewritten as the topic note. If the folder already exists, ask the user which
 progress to keep — the dropped note, the folder, or a merge — before going on. Either
 way, the dropped file does not stay in the notes folder: it becomes the topic note,
